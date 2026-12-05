@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stepwise AI — Binary Search Interactive Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="/" class="brand" aria-label="Stepwise AI Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 17.5L9.5 12L13.5 15.5L20 7.5"
+                stroke="white"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="20" cy="7.5" r="2.2" fill="white" />
+              <circle cx="9.5" cy="12" r="1.8" fill="rgba(255,255,255,0.85)" />
+            </svg>
+          </span>
+          <span class="brand-name">Stepwise AI</span>
+        </a>
+        <span class="workspace-divider" aria-hidden="true">/</span>
+        <span class="workspace-crumb">Binary Search Tutor</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="fallback-pill" class="status-pill warning hidden">
+          Fallback Mode (Rule-Based Evaluator)
+        </span>
+        <span id="student-pill" class="student-pill hidden"></span>
+        <a href="/#student-auth" id="login-nav-btn" class="btn btn-secondary btn-sm">
+          Student Login
+        </a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm hidden" type="button">
+          Logout
+        </button>
+        <a href="/questions" class="btn btn-secondary btn-sm">
+          ← Question Bank
+        </a>
+        <a href="/" class="btn btn-secondary btn-sm">
+          Home
+        </a>
+        <button id="new-run-btn" class="btn btn-primary btn-sm" type="button">
+          ↻ Start New Run
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace-main">
+    <!-- 1. Clear Challenge Header -->
+    <section class="challenge-header" aria-label="Challenge Header">
+      <div class="challenge-header-left">
+        <div class="challenge-eyebrow" id="challenge-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Concept Card • Teach, Don't Tell
+        </div>
+        <h1 id="challenge-title">Binary Search Challenge</h1>
+        <p class="challenge-subtitle" id="challenge-subtitle">
+          Trace step by step how Binary Search locates target <strong>31</strong> in the sorted array below.
+        </p>
+      </div>
+      <div class="challenge-meta">
+        <div class="target-card">
+          <span class="target-label">Target Value</span>
+          <strong class="target-value">31</strong>
+        </div>
+        <div class="counters-strip" aria-label="Session Limits">
+          <div class="counter-pill">
+            <span class="counter-label">Learner Turns</span>
+            <strong id="turn-counter">0 / 3</strong>
+          </div>
+          <div class="counter-pill">
+            <span class="counter-label">Progressive Hints</span>
+            <strong id="hint-counter">0 / 2</strong>
+          </div>
+          <div class="counter-pill">
+            <span class="counter-label">Clarification</span>
+            <strong id="clarify-counter">0 / 1</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Column: Always-Visible Practice Array, Interactive Pointers & Concept Notes -->
+      <section class="card problem-panel" aria-label="Practice Array and Pointer Explorer">
+        <div class="panel-top">
+          <div>
+            <span class="panel-tag">Always Visible</span>
+            <h2>Practice Array</h2>
+          </div>
+          <button id="reset-pointers-btn" class="btn btn-ghost btn-xs" type="button">
+            Reset Pointers
+          </button>
+        </div>
+
+        <!-- 2. Always-Visible Practice Array + 3. Interactive low, high, mid indicators -->
+        <div class="array-stage">
+          <div class="array-visual" id="array-visual" aria-label="Sorted array with low, mid, and high indicators">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="pointer-legend" aria-label="Pointer Legend">
+            <span class="legend-item"><span class="ptr-badge ptr-low">L</span> low</span>
+            <span class="legend-item"><span class="ptr-badge ptr-mid">M</span> mid = floor((low + high) / 2)</span>
+            <span class="legend-item"><span class="ptr-badge ptr-high">H</span> high</span>
+          </div>
+        </div>
+
+        <!-- Interactive Pointer Explorer Controls -->
+        <div class="pointer-explorer" aria-label="Interactive Pointer Controls">
+          <div class="explorer-header">
+            <h3>Interactive Pointer Explorer</h3>
+            <span class="explorer-hint">Adjust <code>low</code> &amp; <code>high</code> to inspect <code>mid</code></span>
+          </div>
+
+          <div class="pointer-controls-grid">
+            <div class="pointer-control">
+              <label for="low-select">low index</label>
+              <div class="stepper">
+                <button type="button" id="low-dec" class="stepper-btn" aria-label="Decrease low index">−</button>
+                <select id="low-select" aria-label="Select low index"></select>
+                <button type="button" id="low-inc" class="stepper-btn" aria-label="Increase low index">+</button>
+              </div>
+            </div>
+
+            <div class="pointer-control mid-readout">
+              <span class="mid-readout-label">computed mid</span>
+              <div class="mid-readout-val" id="mid-readout">idx 4 (val 23)</div>
+            </div>
+
+            <div class="pointer-control">
+              <label for="high-select">high index</label>
+              <div class="stepper">
+                <button type="button" id="high-dec" class="stepper-btn" aria-label="Decrease high index">−</button>
+                <select id="high-select" aria-label="Select high index"></select>
+                <button type="button" id="high-inc" class="stepper-btn" aria-label="Increase high index">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What to Include Checklist -->
+        <div class="checklist-box">
+          <h3>What to Include in Your Trace</h3>
+          <ul class="checklist">
+            <li>Initial values of <code>low</code> and <code>high</code></li>
+            <li>Each <code>mid</code> index and <code>array[mid]</code> value</li>
+            <li>How <code>low</code> or <code>high</code> updates after each comparison</li>
+            <li>Final index where <code>31</code> is found &amp; middle elements inspected</li>
+          </ul>
+        </div>
+
+        <!-- Collapsible Concept Card Learning Notes -->
+        <details class="notes-accordion">
+          <summary>
+            <span>View Concept Card Learning Notes</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+          <div class="notes-body">
+            <p><strong>Learning Objective:</strong> Explain how Binary Search works on a sorted array, trace boundary changes, and identify the target's position.</p>
+            <ol>
+              <li>Initialise <code>low = 0</code> and <code>high = n - 1</code>.</li>
+              <li>Compute <code>mid = floor((low + high) / 2)</code>.</li>
+              <li>Compare <code>array[mid]</code> with <code>target</code>:
+                <ul>
+                  <li>Equal → Target found!</li>
+                  <li><code>array[mid] &lt; target</code> → Search right half: <code>low = mid + 1</code></li>
+                  <li><code>array[mid] &gt; target</code> → Search left half: <code>high = mid - 1</code></li>
+                </ul>
+              </li>
+              <li>Repeat while <code>low &lt;= high</code>. Time: <code>O(log n)</code>, Space: <code>O(1)</code>.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- Right Column: Socratic Tutor Dialogue, Input, Hints & Understanding Summary -->
+      <section class="card tutor-panel" aria-label="AI Tutor Interaction">
+        <div class="tutor-panel-header">
+          <div class="tutor-identity">
+            <span class="tutor-avatar" aria-hidden="true">✦</span>
+            <div>
+              <h2>Stepwise AI Tutor</h2>
+              <p>Guided Socratic reasoning • Up to 3 turns</p>
+            </div>
+          </div>
+          <span id="run-status-badge" class="run-status active">Session Active</span>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- 10. Understanding Summary Card (Shown when run ends) -->
+        <div id="summary-card" class="summary-card hidden" aria-live="polite">
+          <div class="summary-top">
+            <span class="summary-title">Understanding Summary</span>
+            <span id="understanding-badge" class="understanding-badge"></span>
+          </div>
+          <p id="summary-explanation" class="summary-explanation"></p>
+          <div class="next-step-box">
+            <strong>Recommended Next Step</strong>
+            <p id="next-step-text"></p>
+          </div>
+          <button id="summary-new-run-btn" class="btn btn-primary btn-full" type="button">
+            ↻ Start New Run
+          </button>
+        </div>
+
+        <!-- 4. Student Answer Input + 5. Submit Answer + 6. Progressive Hint + 7. Show Solution -->
+        <form id="turn-form" class="turn-form">
+          <div class="input-header-row">
+            <label for="learner-input" class="input-label">Your Binary Search Reasoning</label>
+            <span class="input-shortcut">Press <kbd>Enter</kbd> to submit • <kbd>Shift + Enter</kbd> for new line</span>
+          </div>
+          <textarea
+            id="learner-input"
+            rows="4"
+            placeholder="Explain your trace step by step (e.g., low = 0, high = 8, mid = 4, array[4] = 23...)"
+          ></textarea>
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="btn btn-primary">
+              Submit Answer
+            </button>
+            <button id="hint-btn" type="button" class="btn btn-hint">
+              Get Hint
+            </button>
+            <button id="show-solution-btn" type="button" class="btn btn-secondary">
+              Show Solution
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

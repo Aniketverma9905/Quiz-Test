@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stepwise AI — Teach, Don't Tell | AI Learning Companion</title>
+  <meta
+    name="description"
+    content="An AI learning companion that guides you through problems with thoughtful questions, progressive hints and step-by-step reasoning."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- Decorative Background Mesh -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Stepwise AI Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 17.5L9.5 12L13.5 15.5L20 7.5"
+              stroke="white"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="20" cy="7.5" r="2.2" fill="white" />
+            <circle cx="9.5" cy="12" r="1.8" fill="rgba(255,255,255,0.85)" />
+          </svg>
+        </span>
+        <span class="brand-name">Stepwise AI</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="/questions" class="nav-link">Practice Sets</a>
+        <a href="/learn" class="btn btn-primary nav-mobile-cta">Start Learning</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="nav-user-pill" class="nav-user-pill hidden"></span>
+        <button id="nav-logout-btn" class="btn btn-secondary btn-sm hidden" type="button">Logout</button>
+        <a href="/learn" class="btn btn-primary">
+          Start Learning
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            AI-Powered • Learn by Thinking
+          </div>
+          <h1 class="hero-title">
+            Don't Just Get the Answer.
+            <span class="gradient-text">Learn How to Find It.</span>
+          </h1>
+          <p class="hero-subtitle">
+            An AI learning companion that guides you through problems with thoughtful questions, progressive hints and step-by-step reasoning.
+          </p>
+          <div class="hero-ctas">
+            <a href="/learn" class="btn btn-primary btn-lg">
+              Start Learning
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="/questions" class="btn btn-secondary btn-lg">
+              Explore Practice Questions (20)
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              Explore How It Works
+            </a>
+          </div>
+          <div class="hero-pillars">
+            <span class="pillar-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Socratic Guidance
+            </span>
+            <span class="pillar-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Progressive Hints
+            </span>
+            <span class="pillar-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9.663 17H14.337M12 3V4M18.364 5.636L17.657 6.343M21 12H20M4 12H3M6.343 6.343L5.636 5.636M8.464 15.536C6.512 13.583 6.512 10.417 8.464 8.464C10.417 6.512 13.583 6.512 15.536 8.464C17.488 10.417 17.488 13.583 15.536 15.536L14.828 16.243C14.355 16.716 14.058 17.335 13.987 18H10.013C9.942 17.335 9.645 16.716 9.172 16.243L8.464 15.536Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Teach, Don't Tell
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Learning-Card Composition -->
+        <div class="hero-visual reveal">
+          <div class="visual-backdrop" aria-hidden="true"></div>
+
+          <!-- Floating Top Status Card -->
+          <div class="floating-chip chip-top">
+            <span class="chip-icon purple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <div class="chip-label">Guidance Mode</div>
+              <div class="chip-value">Socratic Reasoning</div>
+            </div>
+          </div>
+
+          <!-- Main Composition Card -->
+          <div class="tutor-card">
+            <div class="tutor-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="tutor-card-title">Stepwise AI Companion</span>
+              <span class="turn-pill">Turn 1 / 3</span>
+            </div>
+
+            <div class="mini-challenge">
+              <div class="mini-challenge-head">
+                <span class="mini-tag">Concept Card</span>
+                <span class="mini-topic">Binary Search</span>
+              </div>
+              <div class="mini-array" aria-label="Sorted array sample">
+                <span>3</span>
+                <span>8</span>
+                <span>12</span>
+                <span>17</span>
+                <span class="highlight">23</span>
+                <span>31</span>
+                <span>38</span>
+                <span>42</span>
+                <span>56</span>
+              </div>
+            </div>
+
+            <div class="dialogue-stack">
+              <div class="bubble learner-bubble">
+                <span class="bubble-role">Learner</span>
+                <p>"Should I start checking from index 0 and move one by one?"</p>
+              </div>
+              <div class="bubble ai-bubble">
+                <span class="bubble-role">
+                  <span class="ai-spark" aria-hidden="true">✦</span>
+                  Stepwise AI • Hint 1
+                </span>
+                <p>
+                  "Checking one by one works on any list, but this array is <strong>sorted</strong>. How can we rule out half the elements in a single comparison?"
+                </p>
+              </div>
+            </div>
+
+            <div class="tutor-card-footer">
+              <div class="hint-meter">
+                <span>Progressive Hints</span>
+                <div class="meter-dots" aria-hidden="true">
+                  <span class="active"></span>
+                  <span></span>
+                </div>
+              </div>
+              <a href="#demo" class="mini-link">Try Live Preview ↓</a>
+            </div>
+          </div>
+
+          <!-- Floating Bottom Assessment Card -->
+          <div class="floating-chip chip-bottom">
+            <span class="chip-icon blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <div class="chip-label">Assessment</div>
+              <div class="chip-value">Evidence-Based Summary</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM / SOLUTION SECTION -->
+    <section class="section problem-solution">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Why Stepwise AI</span>
+          <h2 class="section-title">Shift from Passive Copying to Active Reasoning</h2>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card problem-card reveal">
+            <div class="compare-badge problem-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.53 21H20.47A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              The Problem
+            </div>
+            <h3>Instant answers create an illusion of mastery</h3>
+            <p class="compare-copy">
+              Students often copy solutions without understanding the logic behind them.
+            </p>
+            <ul class="compare-list">
+              <li>Skipping the reasoning process leaves conceptual gaps</li>
+              <li>Unexplained steps break down on new problems</li>
+              <li>No opportunity to catch and correct misconceptions early</li>
+            </ul>
+          </article>
+
+          <article class="compare-card solution-card reveal">
+            <div class="compare-badge solution-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Our Solution
+            </div>
+            <h3>Guided discovery that builds lasting intuition</h3>
+            <p class="compare-copy">
+              Stepwise AI helps learners think, explore mistakes and discover answers independently.
+            </p>
+            <ul class="compare-list">
+              <li>Asks targeted clarifying questions before offering hints</li>
+              <li>Adapts progressive hints to the learner's exact gap</li>
+              <li>Concludes with an understanding summary and next steps</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section class="section how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">Three Steps to Deeper Understanding</h2>
+          <p class="section-subtitle">
+            A structured 3-turn Socratic loop designed to keep you in the driver's seat.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9.663 17H14.337M12 3V4M18.364 5.636L17.657 6.343M21 12H20M4 12H3M6.343 6.343L5.636 5.636M8.464 15.536C6.512 13.583 6.512 10.417 8.464 8.464C10.417 6.512 13.583 6.512 15.536 8.464C17.488 10.417 17.488 13.583 15.536 15.536L14.828 16.243C14.355 16.716 14.058 17.335 13.987 18H10.013C9.942 17.335 9.645 16.716 9.172 16.243L8.464 15.536Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Think</h3>
+            <p>Try solving the problem yourself.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 15A2 2 0 0119 17H7L3 21V5A2 2 0 015 3H19A2 2 0 0121 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Get Guidance</h3>
+            <p>Receive progressive hints instead of instant answers.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Understand</h3>
+            <p>Learn from your reasoning and see your progress.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KEY FEATURES -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Key Features</span>
+          <h2 class="section-title">Everything You Need to Master Concepts</h2>
+          <p class="section-subtitle">
+            Built around structured pedagogy rather than open-ended answer generation.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Progressive AI Hints</h3>
+            <p>Layered nudges that reveal just enough structure to help you take the next step on your own.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Guided Problem Solving</h3>
+            <p>Step-by-step Socratic dialogue grounded in a verified concept card rather than guesswork.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Understanding Assessment</h3>
+            <p>Evidence-based evaluation classifies mastery into clear tiers based on your actual reasoning.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 8V12M12 16H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Mistake-Aware Feedback</h3>
+            <p>Identifies the exact gap in your trace—such as boundary updates or index math—and addresses it directly.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6H20M4 12H20M4 18H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Interactive Practice</h3>
+            <p>Visual array indices, concept notes, and multi-turn problem solving in one focused workspace.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 20V10M12 20V4M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Learning Progress Summary</h3>
+            <p>Every session ends with a concise summary of what you demonstrated and a tailored next step.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LIVE DEMO PREVIEW -->
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Live Demo Preview</span>
+          <h2 class="section-title">Experience the Binary Search Challenge</h2>
+          <p class="section-subtitle">
+            Preview how Stepwise AI frames a problem without spoiling the solution.
+          </p>
+        </div>
+
+        <div class="demo-card reveal">
+          <div class="demo-card-top">
+            <div class="demo-title-group">
+              <span class="demo-badge">Binary Search Challenge</span>
+              <h3>Trace the Search Space</h3>
+            </div>
+            <div class="demo-target-box">
+              <span class="demo-target-label">Target</span>
+              <span class="demo-target-value">31</span>
+            </div>
+          </div>
+
+          <div class="demo-array-wrap">
+            <div class="demo-array-label">Sorted Array (click an element to test your intuition):</div>
+            <div class="demo-array" id="demo-array" role="group" aria-label="Binary Search array [3, 8, 12, 17, 23, 31, 38, 42, 56]">
+              <!-- Populated by landing.js -->
+            </div>
+          </div>
+
+          <div class="demo-prompt-box">
+            <div class="demo-prompt-role">
+              <span class="ai-spark" aria-hidden="true">✦</span>
+              Stepwise AI Prompt
+            </div>
+            <p class="demo-prompt-text" id="demo-prompt-text">
+              "Which element should we inspect first?"
+            </p>
+            <p class="demo-feedback hidden" id="demo-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="demo-card-actions">
+            <a href="/learn" class="btn btn-primary btn-lg">
+              Solve With Stepwise AI
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <span class="demo-note">Full 3-turn Socratic session opens in the interactive tutor.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT / MISSION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-content">
+            <span class="section-eyebrow">About &amp; Mission</span>
+            <h2 class="section-title">Built to Teach, Not Just Answer</h2>
+            <p class="about-lead">
+              Stepwise AI is built on a simple conviction: real learning happens when you wrestle with an idea, test your assumptions, and connect the pieces yourself.
+            </p>
+            <p class="about-body">
+              Instead of acting as an answer dispenser, Stepwise AI encourages independent thinking and conceptual understanding. By pairing a structured concept card with thoughtful Socratic questioning, progressive hints, and honest feedback on mistakes, it helps learners build durable problem-solving habits they can carry into any challenge.
+            </p>
+          </div>
+          <div class="about-pillars">
+            <div class="about-pillar">
+              <div class="about-pillar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Independent Thinking</h4>
+                <p>Prompts you to reason through each step before revealing structure.</p>
+              </div>
+            </div>
+            <div class="about-pillar">
+              <div class="about-pillar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 6.253V19.253M12 6.253C10.832 5.477 9.246 5 7.5 5C5.754 5 4.168 5.477 3 6.253V19.253C4.168 18.477 5.754 18 7.5 18C9.246 18 10.832 18.477 12 19.253M12 6.253C13.168 5.477 14.754 5 16.5 5C18.246 5 19.832 5.477 21 6.253V19.253C19.832 18.477 18.246 18 16.5 18C14.754 18 13.168 18.477 12 19.253" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Conceptual Clarity</h4>
+                <p>Focuses on why each step works, not just what the final output is.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="section final-cta">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>Ready to Think Smarter?</h2>
+          <p>
+            Step into the interactive Binary Search session and experience guided problem solving firsthand.
+          </p>
+          <a href="/learn" class="btn btn-white btn-lg">
+            Start Your Learning Journey
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 17.5L9.5 12L13.5 15.5L20 7.5"
+                stroke="white"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="20" cy="7.5" r="2.2" fill="white" />
+            </svg>
+          </span>
+          <span class="brand-name">Stepwise AI</span>
+        </a>
+        <p class="footer-desc">
+          An AI-powered learning companion built to teach through Socratic questions, progressive hints, and step-by-step reasoning.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="/questions">Practice Sets</a>
+        <a href="/learn">Start Learning</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Stepwise AI. Teach, Don't Tell.</p>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>
